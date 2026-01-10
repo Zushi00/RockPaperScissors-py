@@ -1,18 +1,27 @@
 import random
 
-comp_pick = random.randint (1, 3)
-1="rock"
-2="paper"
-3="scissors"
+choices = ['rock', 'paper', 'scissors']
 
-user_pick = input(int("Rock (1), paper (2), or scissors (3)"))
+comp_pick = random.choice (choices)
 
-if user_pick == comp_pick:
-    print ("Tie! Pick again. ")
-elif user_pick > comp_pick:
-    print (f"You win! {user_pick} beats {comp_pick}")
-elif comp_pick > user_pick:
-    print (f"You lose. {comp_pick} beats {user_pick}")
-elif ValueError:
-    print ("Please enter a valid number. ")
+user_pick = input(("Rock, paper, or scissors? "))
+user_pick = user_pick.lower()
 
+if user_pick == "rock" and comp_pick == "paper":
+    result = (f"You lose. {comp_pick.capitalize()} beats {user_pick}.")
+elif user_pick == "rock" and comp_pick == "scissors":
+    result = (f"You win! {user_pick.capitalize()} beats {comp_pick}!")
+elif user_pick == "paper" and comp_pick == "rock":
+    result = (f"You win! {user_pick.capitalize()} beats {comp_pick}!")
+elif user_pick == "paper" and comp_pick == "scissors":
+   result = (f"You lose. {comp_pick.capitalize()} beats {user_pick}.")
+elif user_pick == "scissors" and comp_pick == "rock":
+    result = (f"You lose. {comp_pick.capitalize()} beats {user_pick}.")
+elif user_pick == "scissors" and comp_pick == "paper":
+    result = (f"You win! {user_pick.capitalize()} beats {comp_pick}!")
+elif user_pick == comp_pick:
+    result = (f"Tie! You both picked {user_pick}.")
+elif user_pick not in choices:
+    result = ("Please enter a valid choice. ")
+
+print (result)
